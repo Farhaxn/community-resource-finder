@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farhan's Community Resource Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8fafc;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3C3B6E, #B22234);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .filters {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    input, select {
+      padding: 12px;
+      font-size: 16px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .cards {
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border-left: 5px solid #B22234;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #3C3B6E;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fee2e2;
+      color: #B22234;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .city {
+      font-weight: bold;
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Muhammad Farhan Farrukh's Community Resource Finder</h1>
+    <p>Find food, housing, health, education, and job support resources near major cities.</p>
+  </header>
+
+  <div class="container">
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search resources..." />
+
+      <select id="cityFilter">
+        <option value="All">All Cities</option>
+        <option value="Chicago">Chicago</option>
+        <option value="New York">New York</option>
+        <option value="San Francisco">San Francisco</option>
+        <option value="Houston">Houston</option>
+      </select>
+
+      <select id="categoryFilter">
+        <option value="All">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Housing">Housing</option>
+        <option value="Health">Health</option>
+        <option value="Education">Education</option>
+        <option value="Jobs">Jobs</option>
+      </select>
+    </div>
+
+    <div class="cards" id="resourceCards"></div>
+
+  </div>
+
+  <footer>
+    Built by Farhan as an end-to-end social impact web project using HTML, CSS, and JavaScript.
+  </footer>
+
+  <script>
+    const resources = [
+      {
+        name: "Greater Chicago Food Depository",
+        city: "Chicago",
+        category: "Food",
+        description: "Connects families with food pantries and meal programs across the Chicago area."
+      },
+      {
+        name: "Chicago Coalition for the Homeless",
+        city: "Chicago",
+        category: "Housing",
+        description: "Supports people experiencing homelessness through advocacy and resource connections."
+      },
+      {
+        name: "Heartland Health Centers",
+        city: "Chicago",
+        category: "Health",
+        description: "Provides affordable healthcare services to Chicago communities."
+      },
+      {
+        name: "Chicago Literacy Alliance",
+        city: "Chicago",
+        category: "Education",
+        description: "Supports literacy and learning programs for children and adults."
+      },
+      {
+        name: "Cara Collective",
+        city: "Chicago",
+        category: "Jobs",
+        description: "Helps people build job skills and connect with employment opportunities."
+      },
+
+      {
+        name: "Food Bank For New York City",
+        city: "New York",
+        category: "Food",
+        description: "Provides food assistance through pantries, kitchens, and community programs."
+      },
+      {
+        name: "Coalition for the Homeless",
+        city: "New York",
+        category: "Housing",
+        description: "Offers emergency shelter support, housing advocacy, and basic needs assistance."
+      },
+      {
+        name: "NYC Health + Hospitals",
+        city: "New York",
+        category: "Health",
+        description: "Provides public healthcare services across New York City."
+      },
+      {
+        name: "New York Public Library Learning Programs",
+        city: "New York",
+        category: "Education",
+        description: "Offers free learning resources, career support, and digital skills classes."
+      },
+      {
+        name: "Workforce1 Career Centers",
+        city: "New York",
+        category: "Jobs",
+        description: "Helps New Yorkers prepare for and connect with job opportunities."
+      },
+
+      {
+        name: "SF-Marin Food Bank",
+        city: "San Francisco",
+        category: "Food",
+        description: "Provides groceries and food support to families in San Francisco and Marin."
+      },
+      {
+        name: "Compass Family Services",
+        city: "San Francisco",
+        category: "Housing",
+        description: "Supports families facing homelessness with housing and counseling services."
+      },
+      {
+        name: "San Francisco Community Health Center",
+        city: "San Francisco",
+        category: "Health",
+        description: "Provides healthcare and wellness services to underserved communities."
+      },
+      {
+        name: "826 Valencia",
+        city: "San Francisco",
+        category: "Education",
+        description: "Offers writing, tutoring, and creative learning programs for students."
+      },
+      {
+        name: "Jewish Vocational Service San Francisco",
+        city: "San Francisco",
+        category: "Jobs",
+        description: "Provides job training, coaching, and employment support."
+      },
+
+      {
+        name: "Houston Food Bank",
+        city: "Houston",
+        category: "Food",
+        description: "Distributes food and groceries through community partners across Houston."
+      },
+      {
+        name: "Coalition for the Homeless of Houston",
+        city: "Houston",
+        category: "Housing",
+        description: "Connects people experiencing homelessness with housing and support services."
+      },
+      {
+        name: "Legacy Community Health",
+        city: "Houston",
+        category: "Health",
+        description: "Provides affordable healthcare services in the Houston area."
+      },
+      {
+        name: "Houston Public Library Learning Resources",
+        city: "Houston",
+        category: "Education",
+        description: "Offers free educational programs, digital tools, and career resources."
+      },
+      {
+        name: "Workforce Solutions Houston",
+        city: "Houston",
+        category: "Jobs",
+        description: "Helps job seekers find training, career guidance, and employment opportunities."
+      }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const cityFilter = document.getElementById("cityFilter");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const resourceCards = document.getElementById("resourceCards");
+
+    function displayResources() {
+      const searchText = searchInput.value.toLowerCase();
+      const selectedCity = cityFilter.value;
+      const selectedCategory = categoryFilter.value;
+
+      const filteredResources = resources.filter(resource => {
+        const matchesSearch =
+          resource.name.toLowerCase().includes(searchText) ||
+          resource.description.toLowerCase().includes(searchText) ||
+          resource.category.toLowerCase().includes(searchText) ||
+          resource.city.toLowerCase().includes(searchText);
+
+        const matchesCity =
+          selectedCity === "All" || resource.city === selectedCity;
+
+        const matchesCategory =
+          selectedCategory === "All" || resource.category === selectedCategory;
+
+        return matchesSearch && matchesCity && matchesCategory;
+      });
+
+      resourceCards.innerHTML = "";
+
+      if (filteredResources.length === 0) {
+        resourceCards.innerHTML = "<p>No resources found. Try changing your search or filters.</p>";
+        return;
+      }
+
+      filteredResources.forEach(resource => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <span class="tag">${resource.category}</span>
+          <h3>${resource.name}</h3>
+          <p class="city">${resource.city}</p>
+          <p>${resource.description}</p>
+        `;
+
+        resourceCards.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", displayResources);
+    cityFilter.addEventListener("change", displayResources);
+    categoryFilter.addEventListener("change", displayResources);
+
+    displayResources();
+  </script>
+
+</body>
+</html>
+
